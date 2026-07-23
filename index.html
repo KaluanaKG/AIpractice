@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IT1004 Prompt Builder</title>
+<style>
+:root{
+  --navy:#003A70;
+  --gold:#F6BE00;
+  --magenta:#E30563;
+  --orange:#E35205;
+  --sky:#41B6E6;
+  --bg:#f6f9fc;
+  --text:#16324f;
+  --card:#ffffff;
+  --border:#d9e3ef;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(180deg,#f8fbff,#eef5fb);
+  color:var(--text);
+}
+header{
+  background:var(--navy);
+  color:#fff;
+  padding:18px 20px;
+}
+header h1{
+  margin:0;
+  font-size:24px;
+}
+header p{
+  margin:6px 0 0;
+  opacity:.9;
+}
+main{
+  max-width:1180px;
+  margin:0 auto;
+  padding:18px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:18px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 8px 24px rgba(0,58,112,.08);
+  overflow:hidden;
+}
+.card h2{
+  margin:0;
+  padding:14px 16px;
+  background:linear-gradient(90deg,var(--navy),#0d5a9c);
+  color:#fff;
+  font-size:18px;
+}
+.card .body{padding:16px}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.full{grid-column:1/-1}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin:0 0 6px;
+  color:#244b6d;
+}
+input[type=text],select,textarea{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid #cfd9e6;
+  border-radius:10px;
+  font:inherit;
+  background:#fff;
+  color:var(--text);
+}
+textarea{
+  min-height:90px;
+  resize:vertical;
+}
+textarea.tall{min-height:130px}
+.row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.check{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#f6fbff;
+  border:1px solid #d8e8f7;
+  padding:10px 12px;
+  border-radius:10px;
+}
+.activities{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.pill{
+  border:1px solid #cfd9e6;
+  border-radius:999px;
+  padding:10px 12px;
+  background:#fff;
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+}
+.pill input{margin-top:3px}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:11px 14px;
+  font-weight:700;
+  cursor:pointer;
+}
+.primary{background:var(--gold);color:#1a1a1a}
+.secondary{background:#eaf3fb;color:var(--navy);border:1px solid #bfd3e8}
+.danger{background:#ffe7ef;color:#9f0f41}
+.output{
+  width:100%;
+  min-height:420px;
+  font-family:Consolas,monospace;
+  font-size:13px;
+  line-height:1.45;
+  padding:14px;
+  background:#0f1d2d;
+  color:#e9f3ff;
+  border:1px solid #20364e;
+  border-radius:12px;
+  white-space:pre-wrap;
+}
+.badge{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:999px;
+  background:#eef6ff;
+  color:var(--navy);
+  font-size:12px;
+  font-weight:700;
+  margin-left:8px;
+}
+.footer{
+  padding:0 16px 16px;
+  color:#456;
+  font-size:12px;
+}
+.copybox{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+@media (max-width: 920px){
+  main{grid-template-columns:1fr}
+  .activities{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>IT1004 Interactive Prompt Builder</h1>
+  <p>Build activities for a community college basic digital literacy class using CNM-inspired colors.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Prompt Inputs</h2>
+    <div class="body">
+      <div class="grid">
+        <div class="full">
+          <label for="topic">Topic / Lesson Focus</label>
+          <input id="topic" type="text" value="Digital Literacy Basics: Internet Safety, Email, and File Management" />
+        </div>
+
+        <div>
+          <label for="level">Audience Level</label>
+          <select id="level">
+            <option>Community college beginners</option>
+            <option>Adult learners</option>
+            <option>First-year students</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="duration">Estimated Duration</label>
+          <input id="duration" type="text" value="50 minutes" />
+        </div>
+
+        <div class="full">
+          <label for="objectives">Learning Objectives</label>
+          <textarea id="objectives">Students will identify basic digital tools, practice safe online habits, and complete simple tasks using email, browsers, and files.</textarea>
+        </div>
+
+        <div class="full">
+          <label for="concepts">Major Concepts</label>
+          <textarea id="concepts">Digital citizenship, device navigation, browser use, account security, email etiquette, file organization, search skills, and accessibility basics.</textarea>
+        </div>
+
+        <div class="full">
+          <label>Activity Types <span class="badge">Select up to 10</span></label>
+          <div class="activities" id="activityList"></div>
+        </div>
+
+        <div class="full">
+          <label>ADA Requirements</label>
+          <div class="row">
+            <label class="check">
+              <input id="ada" type="checkbox" checked />
+              Include ADA/accessibility requirements in every activity
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="buildBtn">Build Prompt</button>
+        <button class="secondary" id="copyBtn">Copy Prompt</button>
+        <button class="danger" id="clearBtn">Clear Selections</button>
+      </div>
+    </div>
+    <div class="footer">Choose the LLM, then copy the finished prompt directly into your preferred system.</div>
+  </section>
+
+  <section class="card">
+    <h2>Prompt Output</h2>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <label for="llm">Selected LLM</label>
+          <select id="llm">
+            <option>ChatGPT</option>
+            <option>Claude</option>
+            <option>Gemini</option>
+            <option>Perplexity</option>
+            <option>Custom LLM</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="style">Prompt Style</label>
+          <select id="style">
+            <option>Instructor-ready activity generator</option>
+            <option>Student-friendly worksheet builder</option>
+            <option>Assessment and practice planner</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label for="output">Generated Prompt</label>
+          <textarea id="output" class="tall" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="controls copybox">
+        <button class="primary" id="copyOutputBtn">Copy Prompt Text</button>
+        <span id="status"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const activities = [
+  'Think-pair-share discussion',
+  'Step-by-step guided demo',
+  'Hands-on practice task',
+  'Scenario-based problem solving',
+  'Quick formative quiz',
+  'Screen navigation challenge',
+  'Email writing exercise',
+  'File organization drill',
+  'Peer review and feedback',
+  'Exit ticket reflection'
+];
+
+const list = document.getElementById('activityList');
+activities.forEach((a,i)=>{
+  const id='act'+i;
+  const wrap=document.createElement('label');
+  wrap.className='pill';
+  wrap.innerHTML=`<input type='checkbox' id='${id}' ${i<5?'checked':''}><span>${a}</span>`;
+  list.appendChild(wrap);
+});
+
+function selectedActivities(){
+  return [...document.querySelectorAll('#activityList input:checked')].map(x=>x.nextElementSibling.textContent.trim());
+}
+
+function buildPrompt(){
+  const topic=document.getElementById('topic').value.trim();
+  const level=document.getElementById('level').value;
+  const duration=document.getElementById('duration').value.trim();
+  const objectives=document.getElementById('objectives').value.trim();
+  const concepts=document.getElementById('concepts').value.trim();
+  const llm=document.getElementById('llm').value;
+  const style=document.getElementById('style').value;
+  const ada=document.getElementById('ada').checked
+    ? 'Include ADA/accessibility requirements in every activity (captions, keyboard access, readable contrast, simple instructions, and alternative formats).'
+    : 'ADA/accessibility requirements are optional.';
+  const acts=selectedActivities();
+
+  const prompt=`You are ${llm}. Create a ${style} for IT1004.
+
+Topic: ${topic}
+Audience: ${level}
+Time: ${duration}
+
+Learning Objectives:
+${objectives}
+
+Major Concepts:
+${concepts}
+
+Include these activity types:
+${acts.map((x,i)=>`${i+1}. ${x}`).join('\n')}
+
+Accessibility Requirements:
+${ada}
+
+Output format:
+- Title
+- Materials
+- Warm-up
+- Activities
+- Assessment
+- Differentiation
+- ADA notes
+- Short instructor directions
+
+Make the activities practical, beginner-friendly, and appropriate for a community college digital literacy class.`;
+
+  document.getElementById('output').value=prompt;
+  return prompt;
+}
+
+document.getElementById('buildBtn').onclick=buildPrompt;
+
+document.getElementById('copyBtn').onclick=async()=>{
+  await navigator.clipboard.writeText(buildPrompt());
+  document.getElementById('status').textContent='Prompt copied.';
+};
+
+document.getElementById('copyOutputBtn').onclick=async()=>{
+  const t=document.getElementById('output').value || buildPrompt();
+  await navigator.clipboard.writeText(t);
+  document.getElementById('status').textContent='Prompt copied.';
+};
+
+document.getElementById('clearBtn').onclick=()=>{
+  document.querySelectorAll('#activityList input').forEach((x,i)=>x.checked=i<5);
+  document.getElementById('status').textContent='Selections reset.';
+  buildPrompt();
+};
+
+buildPrompt();
+</script>
+</body>
+</html>
